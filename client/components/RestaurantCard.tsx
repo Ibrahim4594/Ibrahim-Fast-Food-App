@@ -11,7 +11,7 @@ import * as Haptics from "expo-haptics";
 
 import { ThemedText } from "@/components/ThemedText";
 import { useTheme } from "@/hooks/useTheme";
-import { Spacing, BorderRadius, Shadows, Currency } from "@/constants/theme";
+import { Spacing, BorderRadius, Shadows } from "@/constants/theme";
 import { Restaurant } from "@/data/mockData";
 
 interface RestaurantCardProps {
@@ -54,19 +54,21 @@ export function RestaurantCard({ restaurant, onPress }: RestaurantCardProps) {
         animatedStyle,
       ]}
     >
-      <Image
-        source={restaurant.image}
-        style={styles.image}
-        contentFit="cover"
-        transition={200}
-      />
-      
-      {/* Pro Badge */}
-      {restaurant.isPro ? (
-        <View style={[styles.proBadge, { backgroundColor: theme.pro }]}>
-          <ThemedText type="small" style={styles.proText}>PRO</ThemedText>
-        </View>
-      ) : null}
+      <View style={styles.imageContainer}>
+        <Image
+          source={restaurant.image}
+          style={styles.image}
+          contentFit="cover"
+          transition={200}
+        />
+        
+        {/* Pro Badge with Premium Color */}
+        {restaurant.isPro ? (
+          <View style={[styles.proBadge, { backgroundColor: theme.premium }]}>
+            <ThemedText type="small" style={styles.proText}>PRO</ThemedText>
+          </View>
+        ) : null}
+      </View>
 
       <View style={styles.content}>
         <ThemedText type="h3" numberOfLines={1}>
@@ -98,9 +100,14 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.lg,
     position: "relative",
   },
+  imageContainer: {
+    width: "100%",
+    height: 160,
+    position: "relative",
+  },
   image: {
     width: "100%",
-    height: 140,
+    height: "100%",
   },
   proBadge: {
     position: "absolute",
@@ -109,9 +116,14 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.sm,
     paddingVertical: 2,
     borderRadius: 4,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 2,
+    elevation: 2,
   },
   proText: {
-    color: "#FFFFFF",
+    color: "#1A1A1A",
     fontWeight: "bold",
     fontSize: 10,
   },

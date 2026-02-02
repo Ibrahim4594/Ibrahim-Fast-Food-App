@@ -46,8 +46,10 @@ export default function DeliveryScreen() {
 
   const handleRestaurantPress = useCallback(
     (restaurantId: string) => {
+      // Find all foods for this restaurant
       const restaurantFoods = foodItems.filter((f) => f.restaurantId === restaurantId);
       if (restaurantFoods.length > 0) {
+        // For now just navigate to the first one, or we could have a restaurant detail screen
         navigation.navigate("FoodDetail", { foodId: restaurantFoods[0].id });
       }
     },
@@ -58,18 +60,23 @@ export default function DeliveryScreen() {
     <View>
       <SearchBar value={searchQuery} onChangeText={setSearchQuery} />
       
-      {/* PandaPro Style Banner */}
+      {/* PandaPro Style Banner with Premium Colors */}
       <Pressable 
         style={[
           styles.proBanner, 
-          { backgroundColor: theme.pro },
+          { backgroundColor: theme.primary },
           Shadows.card
         ]}
       >
         <View style={styles.proBannerContent}>
-          <ThemedText type="h3" style={{ color: "#FFFFFF" }}>IbrahimKhana Pro</ThemedText>
+          <View style={styles.proBadgeContainer}>
+            <ThemedText type="h3" style={{ color: "#FFFFFF" }}>IbrahimKhana </ThemedText>
+            <View style={[styles.proTag, { backgroundColor: theme.premium }]}>
+              <ThemedText type="small" style={{ color: "#1A1A1A", fontWeight: "bold" }}>PRO</ThemedText>
+            </View>
+          </View>
           <ThemedText type="small" style={{ color: "#FFFFFF", opacity: 0.9 }}>
-            Free delivery on thousands of restaurants
+            Enjoy unlimited free delivery & exclusive deals
           </ThemedText>
         </View>
         <Feather name="chevron-right" size={24} color="#FFFFFF" />
@@ -160,6 +167,17 @@ const styles = StyleSheet.create({
   },
   proBannerContent: {
     flex: 1,
+  },
+  proBadgeContainer: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginBottom: 4,
+  },
+  proTag: {
+    paddingHorizontal: 6,
+    paddingVertical: 2,
+    borderRadius: 4,
+    marginLeft: 6,
   },
   categoriesContainer: {
     marginBottom: Spacing.xl,

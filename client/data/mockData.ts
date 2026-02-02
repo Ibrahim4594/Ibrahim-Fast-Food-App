@@ -1,3 +1,10 @@
+// Assets
+const restaurantImg = require("../../assets/images/restaurant-1.png");
+const burgerImg = require("../../assets/images/burger-hero.png");
+const saladImg = require("../../assets/images/salad-recommendation.png");
+const pizzaImg = require("../../assets/images/pizza-hero.png");
+const friesImg = require("../../assets/images/fries-recommendation.png");
+
 export interface Restaurant {
   id: string;
   name: string;
@@ -75,7 +82,7 @@ export const restaurants: Restaurant[] = [
   {
     id: "1",
     name: "Savour Foods",
-    image: require("../../assets/images/restaurant-1.png"),
+    image: restaurantImg,
     rating: 4.9,
     deliveryTime: "20-30 min",
     category: "Desi",
@@ -85,7 +92,7 @@ export const restaurants: Restaurant[] = [
   {
     id: "2",
     name: "Hot N Spicy",
-    image: require("../../assets/images/burger-hero.png"),
+    image: burgerImg,
     rating: 4.5,
     deliveryTime: "15-25 min",
     category: "Roll Paratha",
@@ -94,7 +101,7 @@ export const restaurants: Restaurant[] = [
   {
     id: "3",
     name: "Bundu Khan",
-    image: require("../../assets/images/pizza-hero.png"),
+    image: pizzaImg,
     rating: 4.7,
     deliveryTime: "30-40 min",
     category: "Karahi",
@@ -104,7 +111,7 @@ export const restaurants: Restaurant[] = [
   {
     id: "4",
     name: "Student Biryani",
-    image: require("../../assets/images/salad-recommendation.png"),
+    image: saladImg,
     rating: 4.6,
     deliveryTime: "10-20 min",
     category: "Biryani",
@@ -118,7 +125,7 @@ export const foodItems: FoodItem[] = [
     restaurantId: "1",
     name: "Pulao Kabab Single",
     description: "The legendary Savour Pulao served with one shami kabab and fresh salad.",
-    image: require("../../assets/images/restaurant-1.png"),
+    image: restaurantImg,
     basePrice: 450,
     addons: [
       { id: "add1", name: "Extra Kabab", price: 120 },
@@ -131,7 +138,7 @@ export const foodItems: FoodItem[] = [
     restaurantId: "2",
     name: "Chicken Garlic Mayo Roll",
     description: "Grilled chicken chunks with garlic mayo sauce wrapped in a crispy paratha.",
-    image: require("../../assets/images/burger-hero.png"),
+    image: burgerImg,
     basePrice: 320,
     options: {
       title: "Choose Paratha",
@@ -151,16 +158,37 @@ export const foodItems: FoodItem[] = [
     restaurantId: "4",
     name: "Chicken Biryani (Full)",
     description: "Spicy and aromatic chicken biryani served with raita.",
-    image: require("../../assets/images/salad-recommendation.png"),
+    image: saladImg,
     basePrice: 550,
     addons: [
       { id: "add1", name: "Extra Chicken Piece", price: 180 },
       { id: "add2", name: "Raita", price: 40 },
     ],
   },
+  {
+    id: "4",
+    restaurantId: "3",
+    name: "Mutton Karahi",
+    description: "Authentic Mutton Karahi cooked with fresh tomatoes and ginger.",
+    image: pizzaImg,
+    basePrice: 1800,
+    addons: [
+      { id: "add1", name: "Butter", price: 150 },
+      { id: "add2", name: "Garlic Naan", price: 80 },
+    ],
+  },
+  {
+    id: "5",
+    restaurantId: "4",
+    name: "French Fries",
+    description: "Crispy salted fries.",
+    image: friesImg,
+    basePrice: 200,
+  },
 ];
 
 export const recommendedItems: FoodItem[] = [
   foodItems[0],
   foodItems[1],
+  foodItems[4],
 ];

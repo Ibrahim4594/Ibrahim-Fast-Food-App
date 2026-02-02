@@ -1,7 +1,7 @@
 import { Platform } from "react-native";
 
-const primaryGreen = "#2ECC71"; // Foodpanda-esque fresh green
-const primaryGreenDark = "#27AE60";
+const primaryGreen = "#1B5E20"; // Deeper, more professional green
+const secondaryGold = "#FFC107"; // Premium Gold/Amber
 
 export const Colors = {
   light: {
@@ -13,17 +13,17 @@ export const Colors = {
     tabIconSelected: primaryGreen,
     link: primaryGreen,
     primary: primaryGreen,
-    primaryDark: primaryGreenDark,
+    primaryDark: "#0D3310",
     backgroundRoot: "#FFFFFF",
     backgroundDefault: "#F8F9FA",
     backgroundSecondary: "#F0F2F4",
     backgroundTertiary: "#E8ECEF",
     border: "#E8ECEF",
-    success: primaryGreen,
-    warning: "#FFC107",
+    success: "#2E7D32",
+    warning: secondaryGold,
     error: "#DC3545",
-    ratingStar: "#FFB800",
-    pro: "#FF2B85", // Pink accent for Pro/Special features like Foodpanda
+    ratingStar: secondaryGold,
+    premium: secondaryGold, // Use gold instead of pink
   },
   dark: {
     text: "#ECEDEE",
@@ -34,17 +34,17 @@ export const Colors = {
     tabIconSelected: primaryGreen,
     link: primaryGreen,
     primary: primaryGreen,
-    primaryDark: primaryGreenDark,
-    backgroundRoot: "#1A1A1A",
-    backgroundDefault: "#242424",
-    backgroundSecondary: "#2E2E2E",
+    primaryDark: "#0D3310",
+    backgroundRoot: "#121212",
+    backgroundDefault: "#1E1E1E",
+    backgroundSecondary: "#2C2C2C",
     backgroundTertiary: "#383838",
-    border: "#383838",
-    success: primaryGreen,
-    warning: "#FFC107",
-    error: "#DC3545",
-    ratingStar: "#FFB800",
-    pro: "#FF2B85",
+    border: "#333333",
+    success: "#4CAF50",
+    warning: secondaryGold,
+    error: "#EF5350",
+    ratingStar: secondaryGold,
+    premium: secondaryGold,
   },
 };
 
@@ -125,24 +125,24 @@ export const Typography = {
 export const Shadows = {
   card: {
     shadowColor: "#000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.08,
-    shadowRadius: 8,
-    elevation: 3,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.1,
+    shadowRadius: 10,
+    elevation: 4,
   },
   cardLight: {
     shadowColor: "#000",
-    shadowOffset: { width: 0, height: 1 },
+    shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.05,
-    shadowRadius: 4,
+    shadowRadius: 5,
     elevation: 2,
   },
   floatingButton: {
     shadowColor: "#000",
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.15,
-    shadowRadius: 8,
-    elevation: 6,
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.2,
+    shadowRadius: 12,
+    elevation: 8,
   },
 };
 
