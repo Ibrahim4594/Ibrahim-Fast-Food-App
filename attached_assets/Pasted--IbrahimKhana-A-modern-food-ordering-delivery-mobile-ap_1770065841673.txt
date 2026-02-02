@@ -1,0 +1,132 @@
+🍔 IbrahimKhana
+
+A modern food ordering & delivery mobile app
+
+🧠 App Concept
+
+IbrahimKhana is a clean, fast food ordering app where users can:
+
+Browse restaurants
+
+Customize meals
+
+Add to cart
+
+Checkout for delivery or pickup
+
+It’s basically your own version of Uber Eats / DoorDash, but simpler and portfolio-ready.
+
+🎯 Core Purpose
+
+A mobile platform that connects users to local restaurants, allowing seamless food discovery, customization, and ordering.
+
+📱 Main App Features
+🏠 1. Home Screen
+
+Like the middle screen in your image.
+
+Includes:
+
+Location at top (“Delivering to…”)
+
+Search bar (“Search cuisine or dish…”)
+
+Categories (Burgers, Healthy, Fast Food, etc.)
+
+Restaurant cards:
+
+Image
+
+Name
+
+Rating
+
+Delivery time
+
+🍔 2. Food Details Screen
+
+Like the burger screen you showed.
+
+User can:
+
+See food image
+
+Read description
+
+Select options (bun type, extras)
+
+Choose add-ons
+
+See updated price
+
+Tap “Add to Cart”
+
+🛒 3. Cart Screen
+
+Like the third screen.
+
+Shows:
+
+Items in cart
+
+Quantity controls (+ / -)
+
+Price per item
+
+“People also ordered” suggestions
+
+Checkout button
+
+💳 4. Checkout (Simple Version)
+
+Delivery address
+
+Payment method (fake or demo)
+
+Place Order → Confirmation screen
+
+⚙️ Tech Stack (Easy Build)
+
+Use React Native + Expo:
+
+Feature	Tool
+App framework	React Native (Expo)
+Navigation	React Navigation
+Storage	AsyncStorage
+State	useState / Context
+UI	StyleSheet or Tailwind RN
+Images	Static local assets
+🧩 Main Components Structure
+App
+ ├── HomeScreen
+ │    ├── SearchBar
+ │    ├── CategoryList
+ │    └── RestaurantCard
+ │
+ ├── FoodDetailScreen
+ │    ├── OptionSelector
+ │    └── AddToCartButton
+ │
+ ├── CartScreen
+ │    ├── CartItem
+ │    └── CheckoutButton
+ │
+ └── CheckoutScreen
+
+✨ What Makes IbrahimKhana Look Professional
+
+Food images
+
+Customization options (like bun choice)
+
+Cart logic
+
+Recommendations
+
+Real app navigation flow
+
+This feels like a real startup product, not a beginner tutorial app.
+
+🧾 Short App Description (Portfolio / Store Style)
+
+IbrahimKhana is a mobile food delivery application that allows users to explore restaurants, customize meals, and order food for delivery or pickup. Built with React Native, the app demonstrates real-world e-commerce flow including product customization, cart management, and checkout experience.
