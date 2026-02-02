@@ -16,7 +16,7 @@ import * as Haptics from "expo-haptics";
 import { ThemedText } from "@/components/ThemedText";
 import { QuantityStepper } from "@/components/QuantityStepper";
 import { useTheme } from "@/hooks/useTheme";
-import { Spacing, BorderRadius, Shadows } from "@/constants/theme";
+import { Spacing, BorderRadius, Shadows, Currency } from "@/constants/theme";
 import { foodItems, FoodOption, FoodAddon } from "@/data/mockData";
 import { useCart } from "@/context/CartContext";
 import { RootStackParamList } from "@/navigation/RootStackNavigator";
@@ -69,7 +69,7 @@ function OptionItem({
       </View>
       {option.price > 0 ? (
         <ThemedText type="body" style={{ color: theme.textSecondary }}>
-          +${option.price.toFixed(2)}
+          +{Currency}{option.price.toLocaleString()}
         </ThemedText>
       ) : null}
     </AnimatedPressable>
@@ -118,7 +118,7 @@ function AddonItem({
         <ThemedText type="body">{addon.name}</ThemedText>
       </View>
       <ThemedText type="body" style={{ color: theme.textSecondary }}>
-        +${addon.price.toFixed(2)}
+        +{Currency}{addon.price.toLocaleString()}
       </ThemedText>
     </AnimatedPressable>
   );
@@ -279,11 +279,13 @@ export default function FoodDetailScreen() {
             buttonAnimatedStyle,
           ]}
         >
+          <View style={{ flex: 1 }}>
+            <ThemedText type="h4" style={{ color: "#FFFFFF" }}>
+              Add to Cart
+            </ThemedText>
+          </View>
           <ThemedText type="h4" style={{ color: "#FFFFFF" }}>
-            Add to Cart
-          </ThemedText>
-          <ThemedText type="h4" style={{ color: "#FFFFFF" }}>
-            ${totalPrice.toFixed(2)}
+            {Currency}{totalPrice.toLocaleString()}
           </ThemedText>
         </AnimatedPressable>
       </View>

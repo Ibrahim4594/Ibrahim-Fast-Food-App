@@ -14,7 +14,7 @@ import { CategoryChip } from "@/components/CategoryChip";
 import { RestaurantCard } from "@/components/RestaurantCard";
 import { EmptyState } from "@/components/EmptyState";
 import { useTheme } from "@/hooks/useTheme";
-import { Spacing } from "@/constants/theme";
+import { Spacing, BorderRadius, Shadows } from "@/constants/theme";
 import { categories, restaurants, foodItems } from "@/data/mockData";
 import { RootStackParamList } from "@/navigation/RootStackNavigator";
 
@@ -57,6 +57,24 @@ export default function DeliveryScreen() {
   const renderHeader = () => (
     <View>
       <SearchBar value={searchQuery} onChangeText={setSearchQuery} />
+      
+      {/* PandaPro Style Banner */}
+      <Pressable 
+        style={[
+          styles.proBanner, 
+          { backgroundColor: theme.pro },
+          Shadows.card
+        ]}
+      >
+        <View style={styles.proBannerContent}>
+          <ThemedText type="h3" style={{ color: "#FFFFFF" }}>IbrahimKhana Pro</ThemedText>
+          <ThemedText type="small" style={{ color: "#FFFFFF", opacity: 0.9 }}>
+            Free delivery on thousands of restaurants
+          </ThemedText>
+        </View>
+        <Feather name="chevron-right" size={24} color="#FFFFFF" />
+      </Pressable>
+
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
@@ -73,8 +91,9 @@ export default function DeliveryScreen() {
           />
         ))}
       </ScrollView>
+      
       <ThemedText type="h2" style={styles.sectionTitle}>
-        Nearby Restaurants
+        Popular in Islamabad
       </ThemedText>
     </View>
   );
@@ -129,6 +148,17 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.lg,
   },
   emptyContent: {
+    flex: 1,
+  },
+  proBanner: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    padding: Spacing.lg,
+    borderRadius: BorderRadius.card,
+    marginBottom: Spacing.xl,
+  },
+  proBannerContent: {
     flex: 1,
   },
   categoriesContainer: {

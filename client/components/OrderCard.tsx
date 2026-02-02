@@ -8,7 +8,7 @@ import Animated, {
 
 import { ThemedText } from "@/components/ThemedText";
 import { useTheme } from "@/hooks/useTheme";
-import { Spacing, BorderRadius, Shadows } from "@/constants/theme";
+import { Spacing, BorderRadius, Shadows, Currency } from "@/constants/theme";
 import { Order } from "@/data/mockData";
 
 interface OrderCardProps {
@@ -100,7 +100,7 @@ export function OrderCard({ order, onPress }: OrderCardProps) {
           {itemCount} {itemCount === 1 ? "item" : "items"} {order.orderNumber}
         </ThemedText>
         <ThemedText type="h4" style={{ color: theme.primary }}>
-          ${order.totalPrice.toFixed(2)}
+          {Currency}{order.totalPrice.toLocaleString()}
         </ThemedText>
       </View>
     </AnimatedPressable>

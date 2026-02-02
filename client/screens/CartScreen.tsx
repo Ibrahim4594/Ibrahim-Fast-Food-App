@@ -17,7 +17,7 @@ import { CartItemRow } from "@/components/CartItemRow";
 import { FoodCard } from "@/components/FoodCard";
 import { EmptyState } from "@/components/EmptyState";
 import { useTheme } from "@/hooks/useTheme";
-import { Spacing, BorderRadius, Shadows } from "@/constants/theme";
+import { Spacing, BorderRadius, Shadows, Currency } from "@/constants/theme";
 import { useCart } from "@/context/CartContext";
 import { recommendedItems } from "@/data/mockData";
 import { RootStackParamList } from "@/navigation/RootStackNavigator";
@@ -26,7 +26,7 @@ type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
-const DELIVERY_FEE = 2.99;
+const DELIVERY_FEE = 150; // PKR
 
 export default function CartScreen() {
   const insets = useSafeAreaInsets();
@@ -137,13 +137,13 @@ export default function CartScreen() {
                 <ThemedText type="body" style={{ color: theme.textSecondary }}>
                   Subtotal
                 </ThemedText>
-                <ThemedText type="body">${subtotal.toFixed(2)}</ThemedText>
+                <ThemedText type="body">{Currency}{subtotal.toLocaleString()}</ThemedText>
               </View>
               <View style={styles.summaryRow}>
                 <ThemedText type="body" style={{ color: theme.textSecondary }}>
                   Delivery Fee
                 </ThemedText>
-                <ThemedText type="body">${DELIVERY_FEE.toFixed(2)}</ThemedText>
+                <ThemedText type="body">{Currency}{DELIVERY_FEE.toLocaleString()}</ThemedText>
               </View>
               <View
                 style={[styles.divider, { backgroundColor: theme.border }]}
@@ -151,7 +151,7 @@ export default function CartScreen() {
               <View style={styles.summaryRow}>
                 <ThemedText type="h3">Total</ThemedText>
                 <ThemedText type="h2" style={{ color: theme.primary }}>
-                  ${total.toFixed(2)}
+                  {Currency}{total.toLocaleString()}
                 </ThemedText>
               </View>
             </View>
@@ -184,7 +184,7 @@ export default function CartScreen() {
             Checkout
           </ThemedText>
           <ThemedText type="h4" style={{ color: "#FFFFFF" }}>
-            ${total.toFixed(2)}
+            {Currency}{total.toLocaleString()}
           </ThemedText>
         </AnimatedPressable>
       </View>

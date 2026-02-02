@@ -10,7 +10,7 @@ import * as Haptics from "expo-haptics";
 
 import { ThemedText } from "@/components/ThemedText";
 import { useTheme } from "@/hooks/useTheme";
-import { Spacing, BorderRadius, Shadows } from "@/constants/theme";
+import { Spacing, BorderRadius, Shadows, Currency } from "@/constants/theme";
 import { FoodItem } from "@/data/mockData";
 
 interface FoodCardProps {
@@ -66,7 +66,7 @@ export function FoodCard({ item, onPress, compact = false }: FoodCardProps) {
             {item.name}
           </ThemedText>
           <ThemedText type="small" style={{ color: theme.primary, fontWeight: "600" }}>
-            ${item.basePrice.toFixed(2)}
+            {Currency}{item.basePrice.toLocaleString()}
           </ThemedText>
         </View>
       </AnimatedPressable>
@@ -106,7 +106,7 @@ export function FoodCard({ item, onPress, compact = false }: FoodCardProps) {
           type="h3"
           style={{ color: theme.primary, marginTop: Spacing.sm }}
         >
-          ${item.basePrice.toFixed(2)}
+          {Currency}{item.basePrice.toLocaleString()}
         </ThemedText>
       </View>
     </AnimatedPressable>

@@ -20,12 +20,12 @@ function LocationHeader() {
   
   return (
     <Pressable style={styles.locationContainer}>
-      <ThemedText type="small" style={{ color: theme.primary }}>
+      <ThemedText type="small" style={{ color: theme.primary, fontWeight: "bold" }}>
         DELIVERING TO
       </ThemedText>
       <View style={styles.locationRow}>
         <ThemedText type="h4" numberOfLines={1}>
-          123 Main Street
+          E-11, Islamabad
         </ThemedText>
         <Feather name="chevron-down" size={16} color={theme.text} />
       </View>

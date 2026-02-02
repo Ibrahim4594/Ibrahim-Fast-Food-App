@@ -1,6 +1,6 @@
 import { Platform } from "react-native";
 
-const primaryGreen = "#2ECC71";
+const primaryGreen = "#2ECC71"; // Foodpanda-esque fresh green
 const primaryGreenDark = "#27AE60";
 
 export const Colors = {
@@ -23,6 +23,7 @@ export const Colors = {
     warning: "#FFC107",
     error: "#DC3545",
     ratingStar: "#FFB800",
+    pro: "#FF2B85", // Pink accent for Pro/Special features like Foodpanda
   },
   dark: {
     text: "#ECEDEE",
@@ -43,8 +44,11 @@ export const Colors = {
     warning: "#FFC107",
     error: "#DC3545",
     ratingStar: "#FFB800",
+    pro: "#FF2B85",
   },
 };
+
+export const Currency = "Rs. ";
 
 export const Spacing = {
   xs: 4,

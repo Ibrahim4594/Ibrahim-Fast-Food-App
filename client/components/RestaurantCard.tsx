@@ -11,7 +11,7 @@ import * as Haptics from "expo-haptics";
 
 import { ThemedText } from "@/components/ThemedText";
 import { useTheme } from "@/hooks/useTheme";
-import { Spacing, BorderRadius, Shadows } from "@/constants/theme";
+import { Spacing, BorderRadius, Shadows, Currency } from "@/constants/theme";
 import { Restaurant } from "@/data/mockData";
 
 interface RestaurantCardProps {
@@ -60,6 +60,14 @@ export function RestaurantCard({ restaurant, onPress }: RestaurantCardProps) {
         contentFit="cover"
         transition={200}
       />
+      
+      {/* Pro Badge */}
+      {restaurant.isPro ? (
+        <View style={[styles.proBadge, { backgroundColor: theme.pro }]}>
+          <ThemedText type="small" style={styles.proText}>PRO</ThemedText>
+        </View>
+      ) : null}
+
       <View style={styles.content}>
         <ThemedText type="h3" numberOfLines={1}>
           {restaurant.name}
@@ -88,10 +96,24 @@ const styles = StyleSheet.create({
     borderRadius: BorderRadius.card,
     overflow: "hidden",
     marginBottom: Spacing.lg,
+    position: "relative",
   },
   image: {
     width: "100%",
     height: 140,
+  },
+  proBadge: {
+    position: "absolute",
+    top: Spacing.sm,
+    left: Spacing.sm,
+    paddingHorizontal: Spacing.sm,
+    paddingVertical: 2,
+    borderRadius: 4,
+  },
+  proText: {
+    color: "#FFFFFF",
+    fontWeight: "bold",
+    fontSize: 10,
   },
   content: {
     padding: Spacing.md,

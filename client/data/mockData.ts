@@ -6,6 +6,7 @@ export interface Restaurant {
   deliveryTime: string;
   category: string;
   priceRange: string;
+  isPro?: boolean;
 }
 
 export interface FoodOption {
@@ -61,51 +62,53 @@ export interface Category {
 }
 
 export const categories: Category[] = [
-  { id: "1", name: "Burgers", icon: "disc" },
-  { id: "2", name: "Healthy", icon: "heart" },
-  { id: "3", name: "Fast Food", icon: "zap" },
-  { id: "4", name: "Indian", icon: "sun" },
+  { id: "1", name: "Biryani", icon: "disc" },
+  { id: "2", name: "Desi", icon: "heart" },
+  { id: "3", name: "Roll Paratha", icon: "zap" },
+  { id: "4", name: "Karahi", icon: "sun" },
   { id: "5", name: "Pizza", icon: "circle" },
-  { id: "6", name: "Sushi", icon: "droplet" },
+  { id: "6", name: "Burgers", icon: "droplet" },
   { id: "7", name: "Desserts", icon: "star" },
 ];
 
 export const restaurants: Restaurant[] = [
   {
     id: "1",
-    name: "Burger Palace",
+    name: "Savour Foods",
     image: require("../../assets/images/restaurant-1.png"),
-    rating: 4.8,
-    deliveryTime: "15-25 min",
-    category: "Burgers",
-    priceRange: "$$",
+    rating: 4.9,
+    deliveryTime: "20-30 min",
+    category: "Desi",
+    priceRange: "Rs.",
+    isPro: true,
   },
   {
     id: "2",
-    name: "Green Kitchen",
-    image: require("../../assets/images/salad-recommendation.png"),
-    rating: 4.6,
-    deliveryTime: "20-30 min",
-    category: "Healthy",
-    priceRange: "$",
+    name: "Hot N Spicy",
+    image: require("../../assets/images/burger-hero.png"),
+    rating: 4.5,
+    deliveryTime: "15-25 min",
+    category: "Roll Paratha",
+    priceRange: "Rs.",
   },
   {
     id: "3",
-    name: "Pizza House",
+    name: "Bundu Khan",
     image: require("../../assets/images/pizza-hero.png"),
     rating: 4.7,
-    deliveryTime: "25-35 min",
-    category: "Pizza",
-    priceRange: "$$",
+    deliveryTime: "30-40 min",
+    category: "Karahi",
+    priceRange: "Rs.Rs.",
+    isPro: true,
   },
   {
     id: "4",
-    name: "Quick Bites",
-    image: require("../../assets/images/fries-recommendation.png"),
-    rating: 4.4,
+    name: "Student Biryani",
+    image: require("../../assets/images/salad-recommendation.png"),
+    rating: 4.6,
     deliveryTime: "10-20 min",
-    category: "Fast Food",
-    priceRange: "$",
+    category: "Biryani",
+    priceRange: "Rs.",
   },
 ];
 
@@ -113,99 +116,51 @@ export const foodItems: FoodItem[] = [
   {
     id: "1",
     restaurantId: "1",
-    name: "Classic Beef Burger",
-    description: "Free-range grass fed beef, cheese, pickles, cos lettuce and mustard.",
-    image: require("../../assets/images/burger-hero.png"),
-    basePrice: 12.99,
-    options: {
-      title: "Choice of bun",
-      required: true,
-      items: [
-        { id: "opt1", name: "Brioche", price: 2.0 },
-        { id: "opt2", name: "Gluten free", price: 1.5 },
-        { id: "opt3", name: "Wholemeal", price: 0 },
-        { id: "opt4", name: "White sesame", price: 0 },
-      ],
-    },
+    name: "Pulao Kabab Single",
+    description: "The legendary Savour Pulao served with one shami kabab and fresh salad.",
+    image: require("../../assets/images/restaurant-1.png"),
+    basePrice: 450,
     addons: [
-      { id: "add1", name: "Extra cheese", price: 1.5 },
-      { id: "add2", name: "Bacon", price: 2.5 },
-      { id: "add3", name: "Avocado", price: 2.0 },
-      { id: "add4", name: "Fried egg", price: 1.5 },
+      { id: "add1", name: "Extra Kabab", price: 120 },
+      { id: "add2", name: "Extra Rice", price: 150 },
+      { id: "add3", name: "Cold Drink (250ml)", price: 80 },
     ],
   },
   {
     id: "2",
-    restaurantId: "1",
-    name: "Chicken Burger",
-    description: "Crispy chicken fillet with lettuce, mayo and special sauce.",
+    restaurantId: "2",
+    name: "Chicken Garlic Mayo Roll",
+    description: "Grilled chicken chunks with garlic mayo sauce wrapped in a crispy paratha.",
     image: require("../../assets/images/burger-hero.png"),
-    basePrice: 11.99,
+    basePrice: 320,
     options: {
-      title: "Choice of bun",
+      title: "Choose Paratha",
       required: true,
       items: [
-        { id: "opt1", name: "Brioche", price: 2.0 },
-        { id: "opt2", name: "Gluten free", price: 1.5 },
-        { id: "opt3", name: "Wholemeal", price: 0 },
+        { id: "opt1", name: "Regular", price: 0 },
+        { id: "opt2", name: "Whole Wheat", price: 30 },
       ],
     },
     addons: [
-      { id: "add1", name: "Extra cheese", price: 1.5 },
-      { id: "add2", name: "Bacon", price: 2.5 },
+      { id: "add1", name: "Extra Cheese", price: 60 },
+      { id: "add2", name: "Extra Sauce", price: 20 },
     ],
   },
   {
     id: "3",
-    restaurantId: "2",
-    name: "Garden Salad",
-    description: "Fresh mixed greens with avocado, cherry tomatoes, and light vinaigrette.",
-    image: require("../../assets/images/salad-recommendation.png"),
-    basePrice: 9.99,
-    addons: [
-      { id: "add1", name: "Grilled chicken", price: 4.0 },
-      { id: "add2", name: "Extra avocado", price: 2.0 },
-      { id: "add3", name: "Feta cheese", price: 1.5 },
-    ],
-  },
-  {
-    id: "4",
-    restaurantId: "3",
-    name: "Pepperoni Pizza",
-    description: "Classic pepperoni with mozzarella and our signature tomato sauce.",
-    image: require("../../assets/images/pizza-hero.png"),
-    basePrice: 14.99,
-    options: {
-      title: "Choose size",
-      required: true,
-      items: [
-        { id: "opt1", name: "Small (10\")", price: 0 },
-        { id: "opt2", name: "Medium (12\")", price: 3.0 },
-        { id: "opt3", name: "Large (14\")", price: 5.0 },
-      ],
-    },
-    addons: [
-      { id: "add1", name: "Extra cheese", price: 2.0 },
-      { id: "add2", name: "Mushrooms", price: 1.5 },
-      { id: "add3", name: "Olives", price: 1.0 },
-    ],
-  },
-  {
-    id: "5",
     restaurantId: "4",
-    name: "Loaded Fries",
-    description: "Crispy golden fries topped with cheese sauce and crispy bacon bits.",
-    image: require("../../assets/images/fries-recommendation.png"),
-    basePrice: 7.99,
+    name: "Chicken Biryani (Full)",
+    description: "Spicy and aromatic chicken biryani served with raita.",
+    image: require("../../assets/images/salad-recommendation.png"),
+    basePrice: 550,
     addons: [
-      { id: "add1", name: "Extra cheese sauce", price: 1.5 },
-      { id: "add2", name: "Jalapenos", price: 1.0 },
-      { id: "add3", name: "Sour cream", price: 0.5 },
+      { id: "add1", name: "Extra Chicken Piece", price: 180 },
+      { id: "add2", name: "Raita", price: 40 },
     ],
   },
 ];
 
 export const recommendedItems: FoodItem[] = [
-  foodItems[4], // Fries
-  foodItems[2], // Salad
+  foodItems[0],
+  foodItems[1],
 ];
