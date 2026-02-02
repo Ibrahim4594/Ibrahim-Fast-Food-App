@@ -1,7 +1,7 @@
 // Assets
 const restaurantImg = require("../../assets/images/restaurant-1.png");
 const burgerImg = require("../../assets/images/burger-hero.png");
-const saladImg = require("../../assets/images/salad-recommendation.png");
+const biryaniImg = require("../../assets/images/biryani-hero.png");
 const pizzaImg = require("../../assets/images/pizza-hero.png");
 const friesImg = require("../../assets/images/fries-recommendation.png");
 
@@ -111,7 +111,7 @@ export const restaurants: Restaurant[] = [
   {
     id: "4",
     name: "Student Biryani",
-    image: saladImg,
+    image: biryaniImg,
     rating: 4.6,
     deliveryTime: "10-20 min",
     category: "Biryani",
@@ -158,7 +158,7 @@ export const foodItems: FoodItem[] = [
     restaurantId: "4",
     name: "Chicken Biryani (Full)",
     description: "Spicy and aromatic chicken biryani served with raita.",
-    image: saladImg,
+    image: biryaniImg,
     basePrice: 550,
     addons: [
       { id: "add1", name: "Extra Chicken Piece", price: 180 },
