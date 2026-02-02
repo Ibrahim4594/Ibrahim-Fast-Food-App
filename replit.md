@@ -33,15 +33,27 @@ Preferred communication style: Simple, everyday language.
 - StyleSheet API with a centralized theme system (`constants/theme.ts`)
 - Light/dark mode support via `useTheme` hook
 - Design tokens: Colors, Spacing, BorderRadius, Typography, Shadows
-- Brand colors: Deep green (#1B5E20) primary, gold (#FFC107) accent
+- Brand colors: Deep green (#1B5E20) primary, gold (#FFC107) premium accent
+- Currency: PKR (Rs.) - exported as `Currency` constant from theme
+
+**Image Handling**:
+- Uses React Native's built-in `Image` component (not expo-image) for reliable cross-platform support
+- Images imported as module-level constants in `mockData.ts`
+- Placeholder background color (#E8ECEF) while images load
 
 **Animations**: React Native Reanimated for micro-interactions (press scaling, fade-ins)
 
 **Key Components**:
-- `RestaurantCard`, `FoodCard`, `CategoryChip` - browsing UI
+- `RestaurantCard`, `FoodCard`, `CategoryChip` - browsing UI with PRO badges
 - `CartItemRow`, `QuantityStepper` - cart management
 - `ThemedText`, `ThemedView` - theme-aware primitives
+- `EmptyState` - empty cart/orders/restaurants display
 - `ErrorBoundary`, `ErrorFallback` - error handling
+
+**Pakistani Localization**:
+- Restaurants: Savour Foods, Hot N Spicy, Bundu Khan, Student Biryani
+- Food Categories: Biryani, Desi, Roll Paratha, Karahi, Pizza, Burgers, Desserts
+- IbrahimKhana Pro membership banner (Foodpanda-style)
 
 ### Backend (Express.js)
 
