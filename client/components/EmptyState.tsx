@@ -1,6 +1,5 @@
 import React from "react";
-import { StyleSheet, View } from "react-native";
-import { Image } from "expo-image";
+import { StyleSheet, View, Image } from "react-native";
 
 import { ThemedText } from "@/components/ThemedText";
 import { useTheme } from "@/hooks/useTheme";
@@ -20,8 +19,7 @@ export function EmptyState({ image, title, message }: EmptyStateProps) {
       <Image
         source={image}
         style={styles.image}
-        contentFit="contain"
-        transition={200}
+        resizeMode="contain"
       />
       <ThemedText type="h3" style={styles.title}>
         {title}

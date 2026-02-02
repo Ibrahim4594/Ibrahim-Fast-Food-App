@@ -1,6 +1,5 @@
 import React from "react";
-import { StyleSheet, View, Pressable } from "react-native";
-import { Image } from "expo-image";
+import { StyleSheet, View, Pressable, Image } from "react-native";
 import Animated, {
   useAnimatedStyle,
   useSharedValue,
@@ -58,11 +57,9 @@ export function RestaurantCard({ restaurant, onPress }: RestaurantCardProps) {
         <Image
           source={restaurant.image}
           style={styles.image}
-          contentFit="cover"
-          transition={200}
+          resizeMode="cover"
         />
         
-        {/* Pro Badge with Premium Color */}
         {restaurant.isPro ? (
           <View style={[styles.proBadge, { backgroundColor: theme.premium }]}>
             <ThemedText type="small" style={styles.proText}>PRO</ThemedText>
@@ -104,6 +101,7 @@ const styles = StyleSheet.create({
     width: "100%",
     height: 160,
     position: "relative",
+    backgroundColor: "#E8ECEF",
   },
   image: {
     width: "100%",
@@ -116,11 +114,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.sm,
     paddingVertical: 2,
     borderRadius: 4,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 2,
-    elevation: 2,
   },
   proText: {
     color: "#1A1A1A",

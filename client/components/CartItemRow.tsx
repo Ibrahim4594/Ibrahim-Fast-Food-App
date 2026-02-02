@@ -1,6 +1,5 @@
 import React from "react";
-import { StyleSheet, View, Pressable } from "react-native";
-import { Image } from "expo-image";
+import { StyleSheet, View, Pressable, Image } from "react-native";
 import { Feather } from "@expo/vector-icons";
 import Animated, {
   useAnimatedStyle,
@@ -64,8 +63,7 @@ export function CartItemRow({ item, onUpdateQuantity, onRemove }: CartItemRowPro
       <Image
         source={item.foodItem.image}
         style={styles.image}
-        contentFit="cover"
-        transition={200}
+        resizeMode="cover"
       />
       <View style={styles.content}>
         <View style={styles.header}>
@@ -120,6 +118,7 @@ const styles = StyleSheet.create({
     width: 70,
     height: 70,
     borderRadius: BorderRadius.xs,
+    backgroundColor: "#E8ECEF",
   },
   content: {
     flex: 1,

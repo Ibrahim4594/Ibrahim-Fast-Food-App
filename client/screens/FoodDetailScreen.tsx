@@ -1,9 +1,8 @@
 import React, { useState, useMemo, useCallback } from "react";
-import { StyleSheet, View, Pressable, ScrollView } from "react-native";
+import { StyleSheet, View, Pressable, ScrollView, Image } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useHeaderHeight } from "@react-navigation/elements";
 import { useRoute, useNavigation, RouteProp } from "@react-navigation/native";
-import { Image } from "expo-image";
 import { Feather } from "@expo/vector-icons";
 import Animated, {
   FadeIn,
@@ -200,8 +199,7 @@ export default function FoodDetailScreen() {
         <Image
           source={foodItem.image}
           style={styles.heroImage}
-          contentFit="cover"
-          transition={200}
+          resizeMode="cover"
         />
         <Animated.View entering={FadeIn.delay(100)} style={styles.contentContainer}>
           <ThemedText type="h1">{foodItem.name}</ThemedText>
@@ -306,6 +304,7 @@ const styles = StyleSheet.create({
   heroImage: {
     width: "100%",
     height: 300,
+    backgroundColor: "#E8ECEF",
   },
   contentContainer: {
     padding: Spacing.lg,

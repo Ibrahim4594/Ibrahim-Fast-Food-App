@@ -1,6 +1,5 @@
 import React from "react";
-import { StyleSheet, View, Pressable } from "react-native";
-import { Image } from "expo-image";
+import { StyleSheet, View, Pressable, Image } from "react-native";
 import Animated, {
   useAnimatedStyle,
   useSharedValue,
@@ -58,8 +57,7 @@ export function FoodCard({ item, onPress, compact = false }: FoodCardProps) {
         <Image
           source={item.image}
           style={styles.compactImage}
-          contentFit="cover"
-          transition={200}
+          resizeMode="cover"
         />
         <View style={styles.compactContent}>
           <ThemedText type="small" numberOfLines={1}>
@@ -88,8 +86,7 @@ export function FoodCard({ item, onPress, compact = false }: FoodCardProps) {
       <Image
         source={item.image}
         style={styles.image}
-        contentFit="cover"
-        transition={200}
+        resizeMode="cover"
       />
       <View style={styles.content}>
         <ThemedText type="h3" numberOfLines={1}>
@@ -122,6 +119,7 @@ const styles = StyleSheet.create({
   image: {
     width: "100%",
     height: 160,
+    backgroundColor: "#E8ECEF",
   },
   content: {
     padding: Spacing.md,
@@ -135,6 +133,7 @@ const styles = StyleSheet.create({
   compactImage: {
     width: "100%",
     height: 90,
+    backgroundColor: "#E8ECEF",
   },
   compactContent: {
     padding: Spacing.sm,
