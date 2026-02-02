@@ -1,27 +1,53 @@
 import React from "react";
+import { View, StyleSheet, Platform } from "react-native";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { Feather } from "@expo/vector-icons";
 import { BlurView } from "expo-blur";
-import { Platform, StyleSheet } from "react-native";
-import HomeStackNavigator from "@/navigation/HomeStackNavigator";
-import ProfileStackNavigator from "@/navigation/ProfileStackNavigator";
+
+import DeliveryStackNavigator from "@/navigation/DeliveryStackNavigator";
+import PickupStackNavigator from "@/navigation/PickupStackNavigator";
+import CartStackNavigator from "@/navigation/CartStackNavigator";
+import OrdersStackNavigator from "@/navigation/OrdersStackNavigator";
+import AccountStackNavigator from "@/navigation/AccountStackNavigator";
+import { ThemedText } from "@/components/ThemedText";
 import { useTheme } from "@/hooks/useTheme";
+import { useCart } from "@/context/CartContext";
+import { Spacing } from "@/constants/theme";
 
 export type MainTabParamList = {
-  HomeTab: undefined;
-  ProfileTab: undefined;
+  DeliveryTab: undefined;
+  PickupTab: undefined;
+  CartTab: undefined;
+  OrdersTab: undefined;
+  AccountTab: undefined;
 };
 
 const Tab = createBottomTabNavigator<MainTabParamList>();
+
+function CartBadge() {
+  const { theme } = useTheme();
+  const { getItemCount } = useCart();
+  const count = getItemCount();
+
+  if (count === 0) return null;
+
+  return (
+    <View style={[styles.badge, { backgroundColor: theme.primary }]}>
+      <ThemedText type="small" style={styles.badgeText}>
+        {count > 9 ? "9+" : count}
+      </ThemedText>
+    </View>
+  );
+}
 
 export default function MainTabNavigator() {
   const { theme, isDark } = useTheme();
 
   return (
     <Tab.Navigator
-      initialRouteName="HomeTab"
+      initialRouteName="DeliveryTab"
       screenOptions={{
-        tabBarActiveTintColor: theme.tabIconSelected,
+        tabBarActiveTintColor: theme.primary,
         tabBarInactiveTintColor: theme.tabIconDefault,
         tabBarStyle: {
           position: "absolute",
@@ -44,20 +70,53 @@ export default function MainTabNavigator() {
       }}
     >
       <Tab.Screen
-        name="HomeTab"
-        component={HomeStackNavigator}
+        name="DeliveryTab"
+        component={DeliveryStackNavigator}
         options={{
-          title: "Home",
+          title: "Delivery",
           tabBarIcon: ({ color, size }) => (
-            <Feather name="home" size={size} color={color} />
+            <Feather name="truck" size={size} color={color} />
           ),
         }}
       />
       <Tab.Screen
-        name="ProfileTab"
-        component={ProfileStackNavigator}
+        name="PickupTab"
+        component={PickupStackNavigator}
         options={{
-          title: "Profile",
+          title: "Pickup",
+          tabBarIcon: ({ color, size }) => (
+            <Feather name="shopping-bag" size={size} color={color} />
+          ),
+        }}
+      />
+      <Tab.Screen
+        name="CartTab"
+        component={CartStackNavigator}
+        options={{
+          title: "Cart",
+          tabBarIcon: ({ color, size }) => (
+            <View>
+              <Feather name="shopping-cart" size={size} color={color} />
+              <CartBadge />
+            </View>
+          ),
+        }}
+      />
+      <Tab.Screen
+        name="OrdersTab"
+        component={OrdersStackNavigator}
+        options={{
+          title: "Orders",
+          tabBarIcon: ({ color, size }) => (
+            <Feather name="list" size={size} color={color} />
+          ),
+        }}
+      />
+      <Tab.Screen
+        name="AccountTab"
+        component={AccountStackNavigator}
+        options={{
+          title: "Account",
           tabBarIcon: ({ color, size }) => (
             <Feather name="user" size={size} color={color} />
           ),
@@ -66,3 +125,22 @@ export default function MainTabNavigator() {
     </Tab.Navigator>
   );
 }
+
+const styles = StyleSheet.create({
+  badge: {
+    position: "absolute",
+    top: -4,
+    right: -8,
+    minWidth: 18,
+    height: 18,
+    borderRadius: 9,
+    alignItems: "center",
+    justifyContent: "center",
+    paddingHorizontal: 4,
+  },
+  badgeText: {
+    color: "#FFFFFF",
+    fontSize: 11,
+    fontWeight: "700",
+  },
+});
