@@ -5,12 +5,14 @@ import Animated, {
   useSharedValue,
   withSpring,
 } from "react-native-reanimated";
+import { Feather } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
 
 import { ThemedText } from "@/components/ThemedText";
 import { useTheme } from "@/hooks/useTheme";
 import { Spacing, BorderRadius, Shadows, Currency } from "@/constants/theme";
 import { FoodItem } from "@/data/mockData";
+import { useFavorites } from "@/context/FavoritesContext";
 
 interface FoodCardProps {
   item: FoodItem;
@@ -22,7 +24,9 @@ const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
 export function FoodCard({ item, onPress, compact = false }: FoodCardProps) {
   const { theme } = useTheme();
+  const { isFavorite, toggleFavorite } = useFavorites();
   const scale = useSharedValue(1);
+  const favorited = isFavorite(item.id);
 
   const animatedStyle = useAnimatedStyle(() => ({
     transform: [{ scale: scale.value }],
@@ -83,11 +87,25 @@ export function FoodCard({ item, onPress, compact = false }: FoodCardProps) {
         animatedStyle,
       ]}
     >
-      <Image
-        source={item.image}
-        style={styles.image}
-        resizeMode="cover"
-      />
+      <View style={styles.imageWrapper}>
+        <Image
+          source={item.image}
+          style={styles.image}
+          resizeMode="cover"
+        />
+        <Pressable
+          onPress={() => toggleFavorite(item.id)}
+          hitSlop={8}
+          style={styles.heartButton}
+        >
+          <Feather
+            name="heart"
+            size={22}
+            color={favorited ? "#E53935" : "#FFFFFF"}
+            fill={favorited ? "#E53935" : "transparent"}
+          />
+        </Pressable>
+      </View>
       <View style={styles.content}>
         <ThemedText type="h3" numberOfLines={1}>
           {item.name}
@@ -116,10 +134,24 @@ const styles = StyleSheet.create({
     overflow: "hidden",
     marginBottom: Spacing.lg,
   },
+  imageWrapper: {
+    position: "relative",
+  },
   image: {
     width: "100%",
     height: 160,
     backgroundColor: "#E8ECEF",
+  },
+  heartButton: {
+    position: "absolute",
+    top: Spacing.sm,
+    right: Spacing.sm,
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: "rgba(0,0,0,0.35)",
+    alignItems: "center",
+    justifyContent: "center",
   },
   content: {
     padding: Spacing.md,
