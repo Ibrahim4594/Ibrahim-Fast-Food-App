@@ -81,9 +81,18 @@ export function RestaurantCard({ restaurant, onPress }: RestaurantCardProps) {
           <ThemedText type="small" style={{ color: theme.textSecondary }}>
             {restaurant.deliveryTime}
           </ThemedText>
-          <ThemedText type="small" style={{ color: theme.textTertiary }}>
-            {restaurant.priceRange}
-          </ThemedText>
+          {restaurant.isPro ? (
+            <View style={[styles.freeDeliveryBadge, { backgroundColor: theme.success + "18" }]}>
+              <Feather name="truck" size={11} color={theme.success} />
+              <ThemedText type="small" style={{ color: theme.success, fontWeight: "600", fontSize: 11 }}>
+                Free
+              </ThemedText>
+            </View>
+          ) : (
+            <ThemedText type="small" style={{ color: theme.textTertiary }}>
+              {restaurant.priceRange}
+            </ThemedText>
+          )}
         </View>
       </View>
     </AnimatedPressable>
@@ -136,5 +145,13 @@ const styles = StyleSheet.create({
   },
   ratingText: {
     fontWeight: "600",
+  },
+  freeDeliveryBadge: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 3,
+    paddingHorizontal: 6,
+    paddingVertical: 2,
+    borderRadius: 6,
   },
 });
