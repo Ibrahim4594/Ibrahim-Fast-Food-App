@@ -1,5 +1,5 @@
-import React, { useCallback } from "react";
-import { StyleSheet, View, FlatList, ScrollView, Pressable } from "react-native";
+import React, { useCallback, useState } from "react";
+import { StyleSheet, View, FlatList, ScrollView, Pressable, TextInput } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useHeaderHeight } from "@react-navigation/elements";
 import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
@@ -20,6 +20,7 @@ import { useTheme } from "@/hooks/useTheme";
 import { Spacing, BorderRadius, Shadows, Currency } from "@/constants/theme";
 import { useCart } from "@/context/CartContext";
 import { recommendedItems } from "@/data/mockData";
+import { Feather } from "@expo/vector-icons";
 import { RootStackParamList } from "@/navigation/RootStackNavigator";
 
 type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
@@ -36,8 +37,18 @@ export default function CartScreen() {
   const navigation = useNavigation<NavigationProp>();
   const { items, updateQuantity, removeFromCart, getCartTotal, placeOrder } = useCart();
 
+  const [promoCode, setPromoCode] = useState("");
+  const [promoApplied, setPromoApplied] = useState(false);
+  const PROMO_DISCOUNT = promoApplied ? 100 : 0;
+
   const subtotal = getCartTotal();
-  const total = subtotal + (items.length > 0 ? DELIVERY_FEE : 0);
+  const total = subtotal + (items.length > 0 ? DELIVERY_FEE : 0) - PROMO_DISCOUNT;
+
+  const handleApplyPromo = useCallback(() => {
+    if (promoCode.toUpperCase() === "IBRAHIM100") {
+      setPromoApplied(true);
+    }
+  }, [promoCode]);
 
   const handleCheckout = useCallback(() => {
     if (items.length === 0) return;
@@ -129,6 +140,40 @@ export default function CartScreen() {
               ))}
             </ScrollView>
 
+            <View style={[styles.promoSection, { borderColor: theme.border }]}>
+              <ThemedText type="h3" style={styles.sectionTitle}>
+                Promo Code
+              </ThemedText>
+              {promoApplied ? (
+                <View style={[styles.promoApplied, { backgroundColor: theme.success + "15" }]}>
+                  <Feather name="check-circle" size={18} color={theme.success} />
+                  <ThemedText type="small" style={{ color: theme.success, marginLeft: Spacing.sm }}>
+                    IBRAHIM100 applied — Rs. 100 off
+                  </ThemedText>
+                </View>
+              ) : (
+                <View style={styles.promoInputRow}>
+                  <TextInput
+                    style={[styles.promoInput, { color: theme.text, borderColor: theme.border }]}
+                    value={promoCode}
+                    onChangeText={setPromoCode}
+                    placeholder="Enter promo code"
+                    placeholderTextColor={theme.textTertiary}
+                    autoCapitalize="characters"
+                    autoCorrect={false}
+                  />
+                  <Pressable
+                    onPress={handleApplyPromo}
+                    style={[styles.promoButton, { backgroundColor: theme.primary }]}
+                  >
+                    <ThemedText type="small" style={{ color: "#FFFFFF", fontWeight: "600" }}>
+                      Apply
+                    </ThemedText>
+                  </Pressable>
+                </View>
+              )}
+            </View>
+
             <View style={styles.summarySection}>
               <ThemedText type="h3" style={styles.sectionTitle}>
                 Order Summary
@@ -145,6 +190,16 @@ export default function CartScreen() {
                 </ThemedText>
                 <ThemedText type="body">{Currency}{DELIVERY_FEE.toLocaleString()}</ThemedText>
               </View>
+              {promoApplied ? (
+                <View style={styles.summaryRow}>
+                  <ThemedText type="body" style={{ color: theme.success }}>
+                    Promo Discount
+                  </ThemedText>
+                  <ThemedText type="body" style={{ color: theme.success }}>
+                    -{Currency}{PROMO_DISCOUNT.toLocaleString()}
+                  </ThemedText>
+                </View>
+              ) : null}
               <View
                 style={[styles.divider, { backgroundColor: theme.border }]}
               />
@@ -220,6 +275,38 @@ const styles = StyleSheet.create({
   },
   recommendationsContent: {
     paddingHorizontal: Spacing.lg,
+  },
+  promoSection: {
+    marginTop: Spacing.md,
+    marginBottom: Spacing.md,
+    padding: Spacing.md,
+    borderRadius: BorderRadius.sm,
+    borderWidth: 1,
+  },
+  promoInputRow: {
+    flexDirection: "row",
+    gap: Spacing.sm,
+  },
+  promoInput: {
+    flex: 1,
+    height: 40,
+    paddingHorizontal: Spacing.md,
+    borderRadius: BorderRadius.input,
+    borderWidth: 1,
+    fontSize: 14,
+  },
+  promoButton: {
+    paddingHorizontal: Spacing.lg,
+    borderRadius: BorderRadius.input,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  promoApplied: {
+    flexDirection: "row",
+    alignItems: "center",
+    paddingVertical: Spacing.sm,
+    paddingHorizontal: Spacing.md,
+    borderRadius: BorderRadius.xs,
   },
   summarySection: {
     marginTop: Spacing.md,
