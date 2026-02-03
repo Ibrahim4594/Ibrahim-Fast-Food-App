@@ -166,12 +166,21 @@ export default function AccountScreen() {
         />
       </Animated.View>
 
-      <ThemedText
-        type="small"
-        style={[styles.version, { color: theme.textTertiary }]}
+      <Animated.View
+        entering={FadeInDown.delay(400).springify()}
       >
-        Version 1.0.0
-      </ThemedText>
+        <View style={[styles.versionCard, { backgroundColor: theme.backgroundDefault }]}>
+          <View style={styles.versionRow}>
+            <Feather name="info" size={14} color={theme.textTertiary} />
+            <ThemedText type="small" style={{ color: theme.textTertiary }}>
+              IbrahimKhana v1.1.0
+            </ThemedText>
+          </View>
+          <ThemedText type="small" style={{ color: theme.textTertiary }}>
+            Built with React Native & Expo
+          </ThemedText>
+        </View>
+      </Animated.View>
     </KeyboardAwareScrollViewCompat>
   );
 }
@@ -230,8 +239,17 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     marginRight: Spacing.md,
   },
-  version: {
-    textAlign: "center",
-    marginTop: Spacing.lg,
+  versionCard: {
+    alignItems: "center",
+    paddingVertical: Spacing.lg,
+    paddingHorizontal: Spacing.md,
+    borderRadius: BorderRadius.card,
+    marginTop: Spacing.sm,
+    gap: Spacing.xs,
+  },
+  versionRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: Spacing.xs,
   },
 });
