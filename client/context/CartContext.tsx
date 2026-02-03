@@ -17,6 +17,7 @@ interface CartContextType {
   getCartTotal: () => number;
   getItemCount: () => number;
   placeOrder: (restaurantName: string) => void;
+  reorder: (order: Order) => void;
 }
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
@@ -127,6 +128,18 @@ export function CartProvider({ children }: { children: ReactNode }) {
     [items, getCartTotal, clearCart]
   );
 
+  const reorder = useCallback(
+    (order: Order) => {
+      const newItems: CartItem[] = order.items.map((item) => ({
+        ...item,
+        id: `${item.foodItem.id}-${Date.now()}-${Math.random()}`,
+      }));
+      setItems(newItems);
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+    },
+    []
+  );
+
   return (
     <CartContext.Provider
       value={{
@@ -139,6 +152,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
         getCartTotal,
         getItemCount,
         placeOrder,
+        reorder,
       }}
     >
       {children}

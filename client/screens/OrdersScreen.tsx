@@ -1,26 +1,48 @@
-import React from "react";
-import { FlatList, StyleSheet, View } from "react-native";
+import React, { useCallback } from "react";
+import { FlatList, StyleSheet, View, Pressable } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useHeaderHeight } from "@react-navigation/elements";
 import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
+import { useNavigation } from "@react-navigation/native";
+import { NativeStackNavigationProp } from "@react-navigation/native-stack";
+import { Feather } from "@expo/vector-icons";
 import Animated, { FadeInDown } from "react-native-reanimated";
 
 import { OrderCard } from "@/components/OrderCard";
 import { EmptyState } from "@/components/EmptyState";
+import { ThemedText } from "@/components/ThemedText";
 import { useTheme } from "@/hooks/useTheme";
-import { Spacing } from "@/constants/theme";
+import { Spacing, BorderRadius } from "@/constants/theme";
 import { useCart } from "@/context/CartContext";
+import { RootStackParamList } from "@/navigation/RootStackNavigator";
+
+type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
 
 export default function OrdersScreen() {
   const insets = useSafeAreaInsets();
   const headerHeight = useHeaderHeight();
   const tabBarHeight = useBottomTabBarHeight();
   const { theme } = useTheme();
-  const { orders } = useCart();
+  const navigation = useNavigation<NavigationProp>();
+  const { orders, reorder } = useCart();
+
+  const handleReorder = useCallback((order: typeof orders[0]) => {
+    reorder(order);
+    navigation.navigate("Main");
+  }, [reorder, navigation]);
 
   const renderItem = ({ item, index }: { item: typeof orders[0]; index: number }) => (
     <Animated.View entering={FadeInDown.delay(index * 80).springify()}>
       <OrderCard order={item} />
+      <Pressable
+        onPress={() => handleReorder(item)}
+        style={[styles.reorderButton, { borderColor: theme.primary }]}
+      >
+        <Feather name="repeat" size={14} color={theme.primary} />
+        <ThemedText type="small" style={{ color: theme.primary, fontWeight: "600" }}>
+          Reorder
+        </ThemedText>
+      </Pressable>
     </Animated.View>
   );
 
@@ -62,5 +84,16 @@ const styles = StyleSheet.create({
   },
   emptyContent: {
     flex: 1,
+  },
+  reorderButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: Spacing.xs,
+    paddingVertical: Spacing.sm,
+    marginTop: -Spacing.xs,
+    marginBottom: Spacing.md,
+    borderWidth: 1,
+    borderRadius: BorderRadius.sm,
   },
 });
