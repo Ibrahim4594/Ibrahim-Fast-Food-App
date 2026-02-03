@@ -58,6 +58,18 @@ export default function DeliveryScreen() {
 
   const renderHeader = () => (
     <View>
+      <Pressable style={styles.addressHeader}>
+        <View style={styles.addressRow}>
+          <Feather name="map-pin" size={18} color={theme.primary} />
+          <View style={styles.addressText}>
+            <ThemedText type="small" style={{ color: theme.textSecondary }}>
+              Delivering to
+            </ThemedText>
+            <ThemedText type="h4">E-11, Islamabad</ThemedText>
+          </View>
+          <Feather name="chevron-down" size={16} color={theme.textTertiary} />
+        </View>
+      </Pressable>
       <SearchBar value={searchQuery} onChangeText={setSearchQuery} />
       
       {/* PandaPro Style Banner with Premium Colors */}
@@ -155,6 +167,17 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.lg,
   },
   emptyContent: {
+    flex: 1,
+  },
+  addressHeader: {
+    marginBottom: Spacing.lg,
+  },
+  addressRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: Spacing.sm,
+  },
+  addressText: {
     flex: 1,
   },
   proBanner: {
