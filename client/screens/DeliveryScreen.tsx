@@ -117,9 +117,16 @@ export default function DeliveryScreen() {
         ))}
       </ScrollView>
       
-      <ThemedText type="h2" style={styles.sectionTitle}>
-        Popular in Islamabad
-      </ThemedText>
+      <View style={styles.resultsHeader}>
+        <ThemedText type="h2" style={styles.sectionTitle}>
+          {searchQuery || selectedCategory ? "Results" : "Popular in Islamabad"}
+        </ThemedText>
+        {(searchQuery || selectedCategory) ? (
+          <ThemedText type="small" style={{ color: theme.textSecondary }}>
+            {filteredRestaurants.length} {filteredRestaurants.length === 1 ? "restaurant" : "restaurants"}
+          </ThemedText>
+        ) : null}
+      </View>
     </View>
   );
 
@@ -214,6 +221,11 @@ const styles = StyleSheet.create({
   },
   categoriesContent: {
     paddingHorizontal: Spacing.lg,
+  },
+  resultsHeader: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
   },
   sectionTitle: {
     marginBottom: Spacing.lg,
