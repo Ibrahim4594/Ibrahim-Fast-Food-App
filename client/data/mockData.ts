@@ -105,7 +105,7 @@ export const restaurants: Restaurant[] = [
     rating: 4.7,
     deliveryTime: "30-40 min",
     category: "Karahi",
-    priceRange: "Rs.Rs.",
+    priceRange: "Rs.",
     isPro: true,
   },
   {
