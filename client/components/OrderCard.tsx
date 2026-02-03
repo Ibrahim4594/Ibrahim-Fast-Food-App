@@ -95,6 +95,23 @@ export function OrderCard({ order, onPress }: OrderCardProps) {
         <StatusBadge status={order.status} />
       </View>
       <View style={[styles.divider, { backgroundColor: theme.border }]} />
+      <View style={styles.itemsList}>
+        {order.items.slice(0, 3).map((item, index) => (
+          <ThemedText
+            key={index}
+            type="small"
+            style={{ color: theme.textSecondary }}
+          >
+            {item.quantity}x {item.foodItem.name}
+          </ThemedText>
+        ))}
+        {order.items.length > 3 ? (
+          <ThemedText type="small" style={{ color: theme.textTertiary }}>
+            +{order.items.length - 3} more
+          </ThemedText>
+        ) : null}
+      </View>
+      <View style={[styles.divider, { backgroundColor: theme.border }]} />
       <View style={styles.footer}>
         <ThemedText type="small" style={{ color: theme.textSecondary }}>
           {itemCount} {itemCount === 1 ? "item" : "items"} {order.orderNumber}
@@ -121,6 +138,10 @@ const styles = StyleSheet.create({
   divider: {
     height: 1,
     marginVertical: Spacing.md,
+  },
+  itemsList: {
+    paddingVertical: Spacing.xs,
+    gap: 2,
   },
   footer: {
     flexDirection: "row",
