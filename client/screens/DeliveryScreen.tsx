@@ -100,6 +100,12 @@ export default function DeliveryScreen() {
         style={styles.categoriesContainer}
         contentContainerStyle={styles.categoriesContent}
       >
+        <CategoryChip
+          name="All"
+          icon="list"
+          isSelected={selectedCategory === null}
+          onPress={() => setSelectedCategory(null)}
+        />
         {categories.map((category) => (
           <CategoryChip
             key={category.id}
