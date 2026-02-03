@@ -29,11 +29,7 @@ export default function PickupScreen() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
 
-  const pickupRestaurants = restaurants.filter((r) => 
-    r.category === "Fast Food" || r.category === "Pizza"
-  );
-
-  const filteredRestaurants = pickupRestaurants.filter((restaurant) => {
+  const filteredRestaurants = restaurants.filter((restaurant) => {
     const matchesSearch =
       searchQuery === "" ||
       restaurant.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
