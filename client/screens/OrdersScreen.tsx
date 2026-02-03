@@ -50,7 +50,7 @@ export default function OrdersScreen() {
     <EmptyState
       image={require("../../assets/images/empty-orders.png")}
       title="No orders yet"
-      message="Your order history will appear here"
+      message="Place your first order and track it right here"
     />
   );
 

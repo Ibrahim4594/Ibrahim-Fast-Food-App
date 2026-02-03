@@ -185,10 +185,46 @@ export const foodItems: FoodItem[] = [
     image: friesImg,
     basePrice: 200,
   },
+  {
+    id: "6",
+    restaurantId: "1",
+    name: "Savour Kabab Platter",
+    description: "A generous platter of mixed kababs served with naan and chutney.",
+    image: restaurantImg,
+    basePrice: 850,
+    addons: [
+      { id: "add1", name: "Extra Naan", price: 60 },
+      { id: "add2", name: "Fresh Salad", price: 90 },
+      { id: "add3", name: "Mint Chutney", price: 30 },
+    ],
+  },
+  {
+    id: "7",
+    restaurantId: "2",
+    name: "Beef Burger",
+    description: "Juicy beef patty with lettuce, tomato, and house sauce in a toasted bun.",
+    image: burgerImg,
+    basePrice: 380,
+    options: {
+      title: "Choose Size",
+      required: true,
+      items: [
+        { id: "opt1", name: "Single", price: 0 },
+        { id: "opt2", name: "Double Patty", price: 150 },
+      ],
+    },
+    addons: [
+      { id: "add1", name: "Cheese Slice", price: 50 },
+      { id: "add2", name: "Bacon Strip", price: 80 },
+      { id: "add3", name: "Jalapeños", price: 25 },
+    ],
+  },
 ];
 
 export const recommendedItems: FoodItem[] = [
   foodItems[0],
   foodItems[1],
   foodItems[4],
+  foodItems[5],
+  foodItems[6],
 ];

@@ -80,7 +80,7 @@ export default function CartScreen() {
         <EmptyState
           image={require("../../assets/images/empty-cart.png")}
           title="Your cart is empty"
-          message="Add some delicious food to get started"
+          message="Browse restaurants and add your favourite meals to get started"
         />
       </View>
     );
